@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PSX AI Risk Intelligence Platform</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0f1b33;--mut:#5b6784;--line:#e2e7f1;--acc:#1d4ed8;--acc2:#0ea5a4;--lo:#15803d;--mo:#b45309;--hi:#b91c1c;--chip:#eef2fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1222;--card:#131d33;--ink:#e8edf8;--mut:#93a0bd;--line:#24314f;--acc:#6ea0ff;--acc2:#2dd4bf;--lo:#4ade80;--mo:#fbbf24;--hi:#f87171;--chip:#1a2644}}
+:root[data-theme="dark"]{--bg:#0b1222;--card:#131d33;--ink:#e8edf8;--mut:#93a0bd;--line:#24314f;--acc:#6ea0ff;--acc2:#2dd4bf;--lo:#4ade80;--mo:#fbbf24;--hi:#f87171;--chip:#1a2644}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(120deg,#0b2a6f,#1d4ed8 55%,#0ea5a4);color:#fff;padding:26px 20px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{margin:0;font-size:clamp(22px,4vw,32px);letter-spacing:-.5px}
+header p{margin:6px 0 0;opacity:.88;max-width:640px}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:12px;margin-bottom:10px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 20px;max-width:1080px;margin:0 auto}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:10px;cursor:pointer;font:600 14px inherit;white-space:nowrap}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:1080px;margin:0 auto;padding:0 20px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:18px}.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+select,input[type=number]{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 16px;font:600 14px inherit;cursor:pointer}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--chip);border-radius:12px;padding:12px}.kpi b{display:block;font-size:22px}.kpi span{font-size:12px;color:var(--mut)}
+.tag{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}
+.Low{background:var(--lo)}.Moderate{background:var(--mo)}.High{background:var(--hi)}
+.ai{border-left:4px solid var(--acc2);background:var(--chip);padding:12px 14px;border-radius:0 10px 10px 0}
+.ai h3{margin:0 0 6px;font-size:14px;color:var(--acc2)}.ai p{margin:4px 0}
+svg{width:100%;height:auto;display:block}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mut);font-size:12px;text-transform:uppercase}
+.bar{height:8px;border-radius:6px;background:var(--line);min-width:90px}.bar i{display:block;height:100%;border-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;font-size:13px;user-select:none}
+.chips input{margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.grid div{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--chip);border-radius:9px;padding:6px 10px;font-size:13px}
+.grid input{width:64px}
+.alert{padding:10px 14px;border-radius:10px;margin-bottom:8px;font-size:14px;border:1px solid var(--line);border-left:5px solid var(--mo);background:var(--card)}
+.alert.hi{border-left-color:var(--hi)}.alert.ok{border-left-color:var(--lo)}
+pre{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--chip);padding:14px;border-radius:10px;margin:0}
+.note{font-size:12px;color:var(--mut);text-align:center;padding:10px 20px 30px;max-width:760px;margin:0 auto}
+textarea{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
+input[type=file]{font:inherit;color:var(--ink);max-width:100%}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="badge">Class demo · Simulated data</span>
+<h1>PSX AI Risk Intelligence Platform</h1>
+<p>Predict monthly stock risk, compare companies, understand the risks in plain language, and monitor a portfolio on the Pakistan Stock Exchange.</p></div></header>
+<nav id="nav"></nav>
+<main>
+<section id="p0">
+<div class="card"><h2>Stock risk &amp; next-month forecast</h2><p class="sub">Pick a sector and a company to see its risk score, a one-month-ahead forecast and an AI-style explanation.</p>
+<div class="row"><select id="sec0"></select><select id="stk0"></select></div>
+<div class="kpis" id="k0"></div><div id="ch0"></div></div>
+<div class="card"><div class="ai" id="ai0"></div></div>
+</section>
+<section id="p1" class="hide">
+<div class="card"><h2>Compare companies</h2><p class="sub">Choose a sector, then tick up to 10 companies from it.</p>
+<div class="row"><select id="sec1"></select><span class="sub" id="cnt1" style="margin:0"></span></div>
+<div class="chips" id="chips1" style="margin-bottom:14px"></div>
+<div class="scroll"><table id="tb1"></table></div></div>
+</section>
+<section id="p2" class="hide">
+<div class="card"><h2>Portfolio analysis &amp; risk alerts</h2><p class="sub">Enter the amount (any unit) you hold in each stock, then analyse.</p>
+<div class="row"><button class="btn" id="an">Analyse portfolio</button><button class="btn alt" id="smp">Load sample portfolio</button><button class="btn alt" id="clr">Clear</button></div>
+<div class="grid" id="pg"></div></div>
+<div class="card hide" id="pres"><div class="kpis" id="k2"></div><h2 style="font-size:16px">Alerts</h2><div id="al"></div></div>
+</section>
+<section id="p3" class="hide">
+<div class="card"><h2>Automated monthly report</h2><p class="sub">Built from your portfolio on the previous tab. Generated automatically for the coming month.</p>
+<div class="row"><button class="btn" id="gr">Generate report</button><button class="btn alt" id="cp">Copy text</button><span class="sub" id="cpm" style="margin:0"></span></div>
+<pre id="rep">Press “Generate report”. Tip: load the sample portfolio first.</pre></div>
+</section>
+<section id="p4" class="hide">
+<div class="card"><h2>Upload monthly data &amp; predict next month</h2><p class="sub">Upload a CSV file (or paste it below) with one row per company per month. Columns: Company, Date, Open, High, Low, Close, Volume. Only Close is required, and each company needs at least 6 months. If your data is in Excel, save it as CSV first.</p>
+<div class="row"><input type="file" id="fl" accept=".csv,.txt"><button class="btn alt" id="usm">Load sample data</button></div>
+<textarea id="ta" rows="6" placeholder="Company,Date,Open,High,Low,Close,Volume&#10;HBL,2026-10,262.5,271.0,258.2,268.4,3200000"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn" id="upr">Predict next month</button><span class="sub" id="ust" style="margin:0"></span></div></div>
+<div id="upo" class="hide">
+<div class="card"><h2 id="uth">Predicted values</h2><p class="sub">Predicted open, high, low, close and volume for every company in your file.</p><div class="scroll"><table id="tbu"></table></div></div>
+<div class="card"><div class="row"><select id="usel"></select></div><div class="kpis" id="uk"></div><div id="uch"></div></div>
+<div class="card"><div class="ai" id="uai"></div></div>
+</div>
+</section>
+<section id="p5" class="hide">
+<div class="card"><h2>GNN model: stocks that influence each other</h2><p class="sub">A Graph Neural Network treats each stock as a dot and links stocks that move together. Each stock blends its own numbers with its neighbours before predicting next month volatility. The model is trained right here in your browser, then compared with the same model without links.</p>
+<p class="sub" style="margin:0 0 8px"><b>Step 1:</b> choose the stocks the GNN will use (at least 4).</p><div class="row" id="gq" style="gap:8px"></div><div class="chips" id="gch" style="margin-bottom:14px"></div><p class="sub" style="margin:0 0 8px"><b>Step 2:</b> set the link strength, then train.</p>
+<div class="row"><span class="sub" style="margin:0">Link two stocks when correlation (how alike they move, 0 to 1) is above</span><select id="gth"><option>0.25</option><option selected>0.35</option><option>0.45</option></select><button class="btn" id="gbt">Train GNN</button><span class="sub" id="gst" style="margin:0"></span></div>
+<div class="kpis" id="gk"></div><div class="ai hide" id="gtx"></div></div>
+<div class="card hide" id="gc1"><h2 style="font-size:16px">Stock network</h2><p class="sub">Lines = linked stocks. Colour = GNN predicted risk (green low, amber moderate, red high).</p><div id="gsv" style="max-width:460px;margin:0 auto"></div></div>
+<div class="card hide" id="gc2"><h2 style="font-size:16px">GNN predictions for next month</h2><div class="scroll"><table id="gtb"></table></div></div>
+</section>
+<div class="card"><h2>Word meanings</h2><p class="sub">Short, simple meanings of the technical words used on this site.</p><div id="gl" style="columns:2 300px;column-gap:24px"></div></div>
+</main>
+<p class="note">Educational demo. All prices are simulated by a seeded random model and are not real PSX data. Nothing here is financial advice.</p>
+<script>
+const SEC={
+Banking:[["HBL","Habib Bank",.13,.27,260],["UBL","United Bank",.15,.25,330],["MCB","MCB Bank",.14,.24,300],["MEBL","Meezan Bank",.2,.28,250],["NBP","National Bank",.08,.38,90],["BAFL","Bank Alfalah",.16,.31,70],["ABL","Allied Bank",.12,.26,130]],
+Energy:[["OGDC","Oil & Gas Dev.",.12,.33,200],["PPL","Pakistan Petroleum",.1,.35,160],["PSO","Pakistan State Oil",.07,.42,350],["MARI","Mari Petroleum",.18,.3,2400],["HUBC","Hub Power",.14,.36,160],["SNGP","Sui Northern Gas",.09,.4,75]],
+Cement:[["LUCK","Lucky Cement",.15,.3,1000],["DGKC","D.G. Khan Cement",.1,.41,110],["MLCF","Maple Leaf",.11,.4,70],["FCCL","Fauji Cement",.12,.38,35],["CHCC","Cherat Cement",.13,.37,260],["KOHC","Kohat Cement",.14,.39,330],["PIOC","Pioneer Cement",.08,.45,150]],
+Fertilizer:[["ENGRO","Engro Corp.",.13,.27,320],["FFC","Fauji Fertilizer",.15,.26,150],["EFERT","Engro Fertilizers",.14,.28,200],["FATIMA","Fatima Fertilizer",.11,.31,45],["FFBL","Fauji Fert. Bin Qasim",.06,.48,25]]};
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],N=36;
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){return Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(6.2832*r())}
+function series(seed){const r=rng(seed),a=[];for(let i=0;i<N;i++)a.push(gauss(r));return a}
+const MKT=series(11),SH={};Object.keys(SEC).forEach((k,i)=>SH[k]=series(100+i));
+const D={};
+Object.entries(SEC).forEach(([sec,L])=>L.forEach(([t,nm,mu,vol,p0])=>{
+ let h=0;for(const c of t)h=h*31+c.charCodeAt(0);const r=rng(h),ret=[];
+ for(let i=0;i<N;i++){const z=.45*MKT[i]+.5*SH[sec][i]+.74*gauss(r);ret.push(mu/12+vol/Math.sqrt(12)*z)}
+ const px=[p0];ret.forEach(x=>px.push(px[px.length-1]*Math.exp(x)));
+ D[t]=Object.assign({t,nm,sec,ret,px},metrics(ret,px))}));
+function mean(a){return a.reduce((s,x)=>s+x,0)/a.length}
+function sd(a){const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))}
+function metrics(ret,px){
+ const m=mean(ret),s=sd(ret),vol=s*Math.sqrt(12);let pk=px[0],dd=0;px.forEach(p=>{pk=Math.max(pk,p);dd=Math.max(dd,1-p/pk)});
+ const var95=Math.max(0,1.645*s-m);let ew=ret[0]**2;ret.forEach(x=>ew=.94*ew+.06*x*x);const fs=Math.sqrt(ew);
+ const mu=.5*mean(ret.slice(-6))+.5*m,last=px[px.length-1];
+ const score=Math.round(Math.min(100,.45*vol/.6*100+.3*dd/.5*100+.25*var95/.2*100));
+ return{vol,dd,var95,fs,score,level:score<35?"Low":score<60?"Moderate":"High",last,fc:last*Math.exp(mu),fcLo:last*Math.exp(mu-fs),fcHi:last*Math.exp(mu+fs),mean:m,mom:px[px.length-1]/px[Math.max(0,px.length-7)]-1}}
+const pct=x=>(x*100).toFixed(1)+"%",pk=x=>x.toLocaleString("en-US",{maximumFractionDigits:2});
+const col=l=>l=="Low"?"var(--lo)":l=="Moderate"?"var(--mo)":"var(--hi)";
+function explain(d){
+ const p=[];
+ p.push(`${d.nm} (${d.t}) has a <b>${d.level.toLowerCase()}</b> risk score of <b>${d.score}/100</b> this month.`);
+ p.push(d.vol>.4?`Its price swings a lot: annual volatility is ${pct(d.vol)}${d.sec?`, higher than a typical ${d.sec.toLowerCase()} stock`:", which is on the high side"}.`:`Price swings are ${d.vol>.3?"moderate":"fairly calm"}: annual volatility is ${pct(d.vol)}.`);
+ p.push(`In a bad month (1-in-20), the stock could lose about ${pct(d.var95)}. Its worst fall from a peak over 3 years was ${pct(d.dd)}.`);
+ p.push(d.mom<-.05?`Recent momentum is negative (${pct(d.mom)} over 6 months), which raises short-term caution.`:d.mom>.1?`Recent momentum is strong (${pct(d.mom)} over 6 months), but fast rises can reverse.`:`Recent momentum is flat (${pct(d.mom)} over 6 months).`);
+ p.push(`Forecast: next month’s price is expected around <b>${pk(d.fc)}</b>, within a likely range of ${pk(d.fcLo)} to ${pk(d.fcHi)}.`);
+ return `<h3>AI risk explanation</h3>`+p.map(x=>`<p>${x}</p>`).join("")}
+function chart(d,a="Dec 2023",b="Nov 2026 → Dec 2026",fl="Dec forecast"){
+ const W=760,H=260,P=[...d.px,d.fcLo,d.fcHi],lo=Math.min(...P)*.97,hi=Math.max(...P)*1.03,n=d.px.length,
+ X=i=>40+i*(W-70)/n,Y=v=>H-28-(v-lo)/(hi-lo)*(H-50);
+ let g="";for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4;g+=`<line x1="40" x2="${W-20}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="4" y="${Y(v)+4}" font-size="10" fill="var(--mut)">${Math.round(v)}</text>`}
+ const path=d.px.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("");
+ const c=col(d.level);
+ return `<svg viewBox="0 0 ${W} ${H}">${g}<path d="${path}" fill="none" stroke="var(--acc)" stroke-width="2.2"/>
+ <polygon points="${X(n-1)},${Y(d.last)} ${X(n)},${Y(d.fcHi)} ${X(n)},${Y(d.fcLo)}" fill="${c}" opacity=".18"/>
+ <line x1="${X(n-1)}" y1="${Y(d.last)}" x2="${X(n)}" y2="${Y(d.fc)}" stroke="${c}" stroke-width="2.4" stroke-dasharray="5 4"/>
+ <circle cx="${X(n)}" cy="${Y(d.fc)}" r="5" fill="${c}"/>
+ <text x="${X(n)-6}" y="${Y(d.fc)-10}" font-size="11" text-anchor="end" fill="var(--ink)">${fl} ${pk(d.fc)}</text>
+ <text x="40" y="${H-8}" font-size="10" fill="var(--mut)">${a}</text><text x="${W-20}" y="${H-8}" font-size="10" text-anchor="end" fill="var(--mut)">${b}</text></svg>`}
+const $=id=>document.getElementById(id);
+const secOpts=Object.keys(SEC).map(s=>`<option>${s}</option>`).join("");
+["sec0","sec1"].forEach(i=>$(i).innerHTML=secOpts);
+function fillStk(){$("stk0").innerHTML=SEC[$("sec0").value].map(x=>`<option value="${x[0]}">${x[0]} — ${x[1]}</option>`).join("");show0()}
+function show0(){const d=D[$("stk0").value];
+ $("k0").innerHTML=`<div class="kpi"><b style="color:${col(d.level)}">${d.score}</b><span>Risk score · ${d.level}</span></div><div class="kpi"><b>${pk(d.last)}</b><span>Last price (Nov)</span></div><div class="kpi"><b>${pk(d.fc)}</b><span>Predicted Dec price</span></div><div class="kpi"><b>${pct(d.vol)}</b><span>Annual volatility</span></div><div class="kpi"><b>${pct(d.var95)}</b><span>Monthly loss (VaR 95%)</span></div>`;
+ $("ch0").innerHTML=chart(d);$("ai0").innerHTML=explain(d)}
+$("sec0").onchange=fillStk;$("stk0").onchange=show0;
+function fillChips(){const L=SEC[$("sec1").value];
+ $("chips1").innerHTML=L.map((x,i)=>`<label><input type="checkbox" value="${x[0]}" ${i<4?"checked":""}>${x[0]}</label>`).join("");
+ document.querySelectorAll("#chips1 input").forEach(c=>c.onchange=()=>{if(document.querySelectorAll("#chips1 input:checked").length>10)c.checked=false;cmp()});cmp()}
+function cmp(){const s=[...document.querySelectorAll("#chips1 input:checked")].map(c=>D[c.value]).sort((a,b)=>a.score-b.score);
+ $("cnt1").textContent=s.length+" of 10 selected";
+ $("tb1").innerHTML=`<tr><th>Company</th><th>Risk</th><th>Volatility</th><th>Max drawdown</th><th>VaR 95%</th><th>Dec forecast</th></tr>`+s.map(d=>`<tr><td><b>${d.t}</b><br><span class="sub">${d.nm}</span></td><td><div class="bar"><i style="width:${d.score}%;background:${col(d.level)}"></i></div><span class="tag ${d.level}">${d.score} · ${d.level}</span></td><td>${pct(d.vol)}</td><td>${pct(d.dd)}</td><td>${pct(d.var95)}</td><td>${pk(d.fc)} <span class="sub">(${(d.fc/d.last-1>=0?"+":"")+pct(d.fc/d.last-1)})</span></td></tr>`).join("")}
+$("sec1").onchange=fillChips;
+const all=Object.values(D);
+$("pg").innerHTML=all.map(d=>`<div><span>${d.t}</span><input type="number" min="0" data-t="${d.t}" placeholder="0"></div>`).join("");
+const inputs=()=>[...document.querySelectorAll("#pg input")];
+$("smp").onclick=()=>{const m={HBL:30,MCB:20,OGDC:25,LUCK:15,PSO:10};inputs().forEach(i=>i.value=m[i.dataset.t]||"");analyse()};
+$("clr").onclick=()=>{inputs().forEach(i=>i.value="");$("pres").classList.add("hide")};
+let PF=null;
+function analyse(){
+ const h=inputs().map(i=>({t:i.dataset.t,v:+i.value||0})).filter(x=>x.v>0),tot=h.reduce((s,x)=>s+x.v,0);
+ if(!tot){$("pres").classList.add("hide");return}
+ h.forEach(x=>x.w=x.v/tot);const pr=[];
+ for(let i=0;i<N;i++)pr.push(h.reduce((s,x)=>s+x.w*D[x.t].ret[i],0));
+ const pm=metrics(pr,pr.reduce((a,r)=>(a.push(a[a.length-1]*Math.exp(r)),a),[100]));
+ const wavg=h.reduce((s,x)=>s+x.w*D[x.t].vol,0),div=1-pm.vol/wavg;
+ const secW={};h.forEach(x=>secW[D[x.t].sec]=(secW[D[x.t].sec]||0)+x.w);
+ const al=[];
+ h.forEach(x=>{const d=D[x.t];if(d.level=="High")al.push(["hi",`${x.t} has a HIGH risk score (${d.score}) and makes up ${pct(x.w)} of your portfolio.`]);
+  if(x.w>.4)al.push(["hi",`Concentration: ${x.t} is ${pct(x.w)} of the portfolio. Consider keeping any single stock under 40%.`]);
+  if(d.fc/d.last<.99)al.push(["",`${x.t} is forecast to fall about ${pct(1-d.fc/d.last)} next month.`])});
+ Object.entries(secW).forEach(([s,w])=>{if(w>.6)al.push(["hi",`Sector risk: ${pct(w)} of your money is in ${s}. A sector-wide fall would hit hard.`])});
+ if(pm.score>=60)al.push(["hi",`Overall portfolio risk is HIGH (${pm.score}/100).`]);
+ if(!al.length)al.push(["ok","No major alerts. Your portfolio looks reasonably balanced under this model."]);
+ const exp=h.reduce((s,x)=>s+x.w*(D[x.t].fc/D[x.t].last-1),0);
+ PF={h,tot,pm,div,secW,al,exp};
+ $("pres").classList.remove("hide");
+ $("k2").innerHTML=`<div class="kpi"><b style="color:${col(pm.level)}">${pm.score}</b><span>Portfolio risk · ${pm.level}</span></div><div class="kpi"><b>${pct(pm.vol)}</b><span>Annual volatility</span></div><div class="kpi"><b>${pct(pm.var95)}</b><span>Monthly loss (VaR 95%)</span></div><div class="kpi"><b>${pct(div)}</b><span>Diversification benefit</span></div><div class="kpi"><b>${(exp>=0?"+":"")+pct(exp)}</b><span>Expected Dec return</span></div>`;
+ $("al").innerHTML=al.map(a=>`<div class="alert ${a[0]}">${a[1]}</div>`).join("")}
+$("an").onclick=analyse;
+function report(){if(!PF){return "No portfolio yet. Go to the Portfolio tab, enter holdings (or load the sample), then generate the report again."}
+ const {h,pm,div,secW,al,exp}=PF,L=[];
+ L.push("MONTHLY RISK REPORT — December 2026","Generated: 29 Nov 2026 · PSX AI Risk Intelligence Platform (simulated data)","","1. SUMMARY",`Portfolio risk score: ${pm.score}/100 (${pm.level}). Annual volatility ${pct(pm.vol)}, 1-in-20 monthly loss ${pct(pm.var95)}, diversification benefit ${pct(div)}.`,`Expected return next month: ${(exp>=0?"+":"")+pct(exp)}.`,"","2. HOLDINGS");
+ h.sort((a,b)=>b.w-a.w).forEach(x=>{const d=D[x.t];L.push(`• ${x.t.padEnd(6)} ${pct(x.w).padStart(6)} | risk ${String(d.score).padStart(3)} (${d.level}) | Dec forecast ${pk(d.fc)} (${(d.fc>=d.last?"+":"")+pct(d.fc/d.last-1)})`)});
+ L.push("","3. SECTOR MIX",...Object.entries(secW).map(([s,w])=>`• ${s}: ${pct(w)}`),"","4. ALERTS",...al.map(a=>"• "+a[1]),"","5. AI COMMENTARY");
+ const top=[...h].sort((a,b)=>D[b.t].score-D[a.t].score)[0];
+ L.push(`The riskiest holding is ${top.t} (score ${D[top.t].score}). ${pm.level=="High"?"Consider reducing exposure to high-risk names.":"Overall risk is acceptable, but keep monitoring volatile names."} Spreading money across more sectors lowers the chance of a single event causing a large loss.`,"","Disclaimer: educational demo with simulated data. Not financial advice.");
+ return L.join("\n")}
+$("gr").onclick=()=>{$("rep").textContent=report()};
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("rep").textContent);$("cpm").textContent="Copied!"}catch(e){$("cpm").textContent="Select the text and copy it manually."}};
+let UP={};
+const num=x=>{const v=parseFloat(String(x||"").replace(/[,\s]/g,""));return isNaN(v)?null:v};
+function pd(s){s=(s||"").trim();let m=s.match(/^(\d{4})[-\/](\d{1,2})/);if(m)return new Date(+m[1],+m[2]-1,1);m=s.match(/^(\d{1,2})[-\/](\d{4})$/);if(m)return new Date(+m[2],+m[1]-1,1);const t=new Date(s);return isNaN(t)?null:new Date(t.getFullYear(),t.getMonth(),1)}
+function pcsv(txt){const rows=[];let row=[],f="",q=false;
+ for(let i=0;i<txt.length;i++){const c=txt[i];
+  if(q){if(c=='"'){if(txt[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;
+  else if(c==","||c=="\t"||c==";"){row.push(f);f=""}
+  else if(c=="\n"||c=="\r"){if(c=="\r"&&txt[i+1]=="\n")i++;row.push(f);f="";if(row.some(x=>x.trim()))rows.push(row);row=[]}
+  else f+=c}
+ row.push(f);if(row.some(x=>x.trim()))rows.push(row);return rows}
+function pred(t,a){
+ const c=a.map(x=>x.c),ret=[];for(let i=1;i<c.length;i++)ret.push(Math.log(c[i]/c[i-1]));
+ const m=metrics(ret,c),last=c[c.length-1],gp=[],up=[],dn=[];
+ a.forEach((r,i)=>{if(r.o&&i)gp.push(Math.log(r.o/a[i-1].c));const top=Math.max(r.o||r.c,r.c),bot=Math.min(r.o||r.c,r.c);if(r.h)up.push(Math.max(0,Math.log(r.h/top)));if(r.l)dn.push(Math.max(0,Math.log(bot/r.l)))});
+ const mn=x=>x.length?mean(x.slice(-6)):null,gap=gp.length?mean(gp.slice(-6))*.5:0;
+ const open=last*Math.exp(gap),close=m.fc,uw=mn(up)??m.fs*.6,dw=mn(dn)??m.fs*.6;
+ const vs=a.map(x=>x.v).filter(Boolean);let vol=null;if(vs.length){vol=vs[0];vs.forEach(v=>vol=.7*vol+.3*v)}
+ const ld=a[a.length-1].d;let lab="Next month";if(ld){const y=ld.getFullYear()+Math.floor((ld.getMonth()+1)/12),mo=(ld.getMonth()+1)%12;lab=MN[mo]+" "+y}
+ return Object.assign({t,nm:t,sec:"",px:c,ret},m,{open,high:Math.max(open,close)*Math.exp(uw),low:Math.min(open,close)*Math.exp(-dw),volume:vol,lab})}
+function load(txt){
+ const R=pcsv(txt);UP={};if(R.length<2){$("ust").textContent="Not enough rows found.";return}
+ const H=R[0].map(x=>x.trim().toLowerCase()),ix=re=>H.findIndex(h=>re.test(h));
+ const ci=ix(/^(company|symbol|ticker|stock|name|scrip)/),di=ix(/^(date|month|period)/),oi=ix(/^open/),hi=ix(/^high/),li=ix(/^low/),xi=ix(/^(close|price|ltp|last)/),vi=ix(/^vol/);
+ if(xi<0){$("ust").textContent="Could not find a Close column. Add a header row that includes Close.";$("upo").classList.add("hide");return}
+ const G={};
+ R.slice(1).forEach(r=>{const c=num(r[xi]);if(!c||c<=0)return;const k=ci>=0?(r[ci]||"").trim()||"DATA":"DATA";(G[k]=G[k]||[]).push({d:di>=0?pd(r[di]):null,o:oi>=0?num(r[oi]):null,h:hi>=0?num(r[hi]):null,l:li>=0?num(r[li]):null,c,v:vi>=0?num(r[vi]):null})});
+ const sk=[];
+ Object.entries(G).forEach(([k,a])=>{if(a.every(x=>x.d))a.sort((x,y)=>x.d-y.d);if(a.length<6){sk.push(k);return}UP[k]=pred(k,a)});
+ const ks=Object.keys(UP);
+ $("ust").textContent=ks.length?`Loaded ${ks.length} ${ks.length>1?"companies":"company"}.`+(sk.length?` Skipped (under 6 months): ${sk.join(", ")}.`:""):"No company had 6 or more months of data.";
+ $("upo").classList.toggle("hide",!ks.length);if(!ks.length)return;
+ $("usel").innerHTML=ks.map(k=>`<option>${k}</option>`).join("");
+ $("uth").textContent="Predicted values for "+UP[ks[0]].lab;
+ $("tbu").innerHTML=`<tr><th>Company</th><th>Last close</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Change</th><th>Volume</th><th>Risk</th></tr>`+ks.map(k=>{const d=UP[k],ch=d.fc/d.last-1;return `<tr><td><b>${k}</b></td><td>${pk(d.last)}</td><td>${pk(d.open)}</td><td>${pk(d.high)}</td><td>${pk(d.low)}</td><td><b>${pk(d.fc)}</b></td><td style="color:${ch>=0?"var(--lo)":"var(--hi)"}">${(ch>=0?"+":"")+pct(ch)}</td><td>${d.volume?pk(Math.round(d.volume)):"–"}</td><td><span class="tag ${d.level}">${d.score} · ${d.level}</span></td></tr>`}).join("");
+ showU()}
+function showU(){const d=UP[$("usel").value];if(!d)return;
+ $("uk").innerHTML=`<div class="kpi"><b style="color:${col(d.level)}">${d.score}</b><span>Risk score · ${d.level}</span></div><div class="kpi"><b>${pk(d.open)}</b><span>Predicted open</span></div><div class="kpi"><b>${pk(d.high)}</b><span>Predicted high</span></div><div class="kpi"><b>${pk(d.low)}</b><span>Predicted low</span></div><div class="kpi"><b>${pk(d.fc)}</b><span>Predicted close</span></div>`;
+ $("uch").innerHTML=chart(d,"Start of your data","→ "+d.lab,d.lab.slice(0,3)+" forecast");
+ $("uai").innerHTML=explain(d)+`<p>Expected trading range for ${d.lab}: opens near <b>${pk(d.open)}</b>, trades between <b>${pk(d.low)}</b> and <b>${pk(d.high)}</b>, and closes near <b>${pk(d.fc)}</b>.${d.volume?` Expected volume is about ${pk(Math.round(d.volume))} shares.`:""}</p>`}
+function sample(){const L=["HBL","OGDC","LUCK"],o=["Company,Date,Open,High,Low,Close,Volume"],r=rng(7);
+ L.forEach(t=>{const px=D[t].px;for(let i=0;i<24;i++){const j=px.length-24+i,c=px[j],op=px[j-1]*(1+(r()-.5)*.02),hi=Math.max(op,c)*(1+r()*.04),lo=Math.min(op,c)*(1-r()*.04),idx=11+i,y=2024+Math.floor(idx/12),mo=idx%12+1;o.push([t,y+"-"+String(mo).padStart(2,"0"),op.toFixed(2),hi.toFixed(2),lo.toFixed(2),c.toFixed(2),Math.round(2e6+r()*3e6)].join(","))}});
+ return o.join("\n")}
+$("usm").onclick=()=>{$("ta").value=sample();load($("ta").value)};
+$("upr").onclick=()=>load($("ta").value);
+$("usel").onchange=showU;
+$("fl").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("ta").value=r.result;load(r.result)};r.readAsText(f)};
+const mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>s+x*B[k][j],0)));
+const tp=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+function corr(a,b){const ma=mean(a),mb=mean(b);let s=0,x=0,y=0;a.forEach((v,i)=>{s+=(v-ma)*(b[i]-mb);x+=(v-ma)**2;y+=(b[i]-mb)**2});return s/Math.sqrt(x*y)}
+const CF=all.map(a=>all.map(b=>corr(a.ret.slice(0,30),b.ret.slice(0,30))));
+function feats(d,t){const w=d.ret.slice(t-6,t);return[sd(w)*3.46,mean(w)*12,Math.abs(d.ret[t-1])*3.46]}
+function adj(th,C){const n=all.length,A=C.map((r,i)=>r.map((c,j)=>(i==j||c>th)?1:0)),dg=A.map(r=>r.reduce((s,x)=>s+x,0));return A.map((r,i)=>r.map((x,j)=>x/Math.sqrt(dg[i]*dg[j])))}
+function train(Ah,all){
+ const n=all.length,S=[];for(let t=12;t<N;t++)S.push({t,H0:mm(Ah,all.map(d=>feats(d,t))),y:all.map(d=>d.ret[t]**2*12)});
+ const tr=S.filter(s=>s.t<30),te=S.filter(s=>s.t>=30),r=rng(5);
+ let W1=Array.from({length:3},()=>Array.from({length:8},()=>r()*.6-.1)),W2=Array.from({length:8},()=>[r()*.6]);
+ const fw=s=>{const Z=mm(s.H0,W1),H=Z.map(q=>q.map(x=>Math.max(0,x))),H2=mm(Ah,H);return{Z,H2,o:mm(H2,W2).map(q=>q[0])}};
+ for(let e=0;e<400;e++){let g1=W1.map(q=>q.map(()=>0)),g2=W2.map(()=>[0]);
+  tr.forEach(s=>{const f=fw(s),d=f.o.map((o,i)=>[2*(o-s.y[i])/(n*tr.length)]),dW2=mm(tp(f.H2),d),dH=mm(Ah,mm(d,tp(W2))),dZ=dH.map((q,i)=>q.map((x,j)=>f.Z[i][j]>0?x:0)),dW1=mm(tp(s.H0),dZ);
+   g2=g2.map((q,i)=>[q[0]+dW2[i][0]]);g1=g1.map((q,i)=>q.map((x,j)=>x+dW1[i][j]))});
+  W1=W1.map((q,i)=>q.map((x,j)=>x-.6*g1[i][j]));W2=W2.map((q,i)=>[q[0]-.6*g2[i][0]])}
+ const mse=ss=>mean(ss.map(s=>mean(fw(s).o.map((o,i)=>(o-s.y[i])**2)))),bm=mean(tr.flatMap(s=>s.y));
+ return{tr:mse(tr),te:mse(te),base:mean(te.map(s=>mean(s.y.map(y=>(y-bm)**2)))),pred:fw({H0:mm(Ah,all.map(d=>feats(d,N)))}).o}}
+let GR=null;
+function runG(){const ids=[...document.querySelectorAll("#gch input:checked")].map(c=>c.value);if(ids.length<4){$("gst").textContent="Pick at least 4 stocks first.";return}const ix=ids.map(t=>all.findIndex(d=>d.t==t)),sel=ix.map(i=>all[i]);$("gst").textContent="Training...";setTimeout(()=>{
+ const all=sel,C=ix.map(i=>ix.map(j=>CF[i][j])),th=+$("gth").value,n=all.length,I=all.map((_,i)=>all.map((_,j)=>+(i==j))),g=train(adj(th,C),all),m=train(I,all);GR=1;
+ let ne=0;const nb=Array(n).fill(0),P=i=>[200+150*Math.cos(6.2832*i/n-1.5708),190+150*Math.sin(6.2832*i/n-1.5708)],pv=g.pred.map(x=>Math.sqrt(Math.max(x,0.001))),lv=v=>v<.3?"Low":v<.42?"Moderate":"High";
+ let sv=`<svg viewBox="0 0 400 380">`;
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(C[i][j]>th){ne++;nb[i]++;nb[j]++;const a=P(i),b=P(j);sv+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--acc)" stroke-opacity="${(.12+C[i][j]*.45).toFixed(2)}"/>`}
+ all.forEach((d,i)=>{const p=P(i);sv+=`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="${col(lv(pv[i]))}"/><text x="${p[0]}" y="${p[1]+3}" font-size="7.5" text-anchor="middle" fill="#fff" font-weight="700">${d.t}</text>`});
+ $("gsv").innerHTML=sv+"</svg>";
+ const imp=(m.te-g.te)/m.te;
+ $("gk").innerHTML=`<div class="kpi"><b>${ne}</b><span>Links between stocks</span></div><div class="kpi"><b>${g.base.toFixed(4)}</b><span>Test error: simple average</span></div><div class="kpi"><b>${m.te.toFixed(4)}</b><span>Test error: no links</span></div><div class="kpi"><b style="color:var(--acc2)">${g.te.toFixed(4)}</b><span>Test error: GNN</span></div>`;
+ $("gtx").classList.remove("hide");
+ $("gtx").innerHTML=`<h3>Result (honest check on unseen months)</h3><p>Trained on months 13 to 30, tested on the last 6 months. Lower error is better.</p><p>${imp>0?`The GNN had <b>${pct(imp)} lower error</b> than the same model without links, so using neighbours helped.`:`Here the GNN did <b>not</b> beat the no-links model, so the links did not help on this data. This is a real result: GNNs do not always win.`}</p><p>${g.te<g.base?`It also beat the simple-average baseline.`:`It did not beat the simple-average baseline, so treat the predictions with care.`}</p>`;
+ $("gc1").classList.remove("hide");$("gc2").classList.remove("hide");
+ const o=all.map((d,i)=>i).sort((a,b)=>pv[b]-pv[a]);
+ $("gtb").innerHTML=`<tr><th>Stock</th><th>Sector</th><th>Past volatility</th><th>GNN predicted volatility</th><th>Direction</th><th>Linked to</th></tr>`+o.map(i=>{const d=all[i];return `<tr><td><b>${d.t}</b></td><td>${d.sec}</td><td>${pct(d.vol)}</td><td><span class="tag ${lv(pv[i])}">${pct(pv[i])}</span></td><td>${pv[i]>d.vol?"Rising":"Falling"}</td><td>${nb[i]} stocks</td></tr>`}).join("");
+ $("gst").textContent=""},30)}
+$("gch").innerHTML=all.map(d=>`<label><input type="checkbox" value="${d.t}" ${["HBL","UBL","MCB","MEBL","OGDC","PPL","PSO","MARI"].includes(d.t)?"checked":""}>${d.t}</label>`).join("");
+$("gq").innerHTML=`<button class="btn alt" data-q="*">All stocks</button><button class="btn alt" data-q="">Clear</button>`+Object.keys(SEC).map(s=>`<button class="btn alt" data-q="${s}">${s} only</button>`).join("");
+$("gq").onclick=e=>{const q=e.target.dataset.q;if(q===undefined)return;document.querySelectorAll("#gch input").forEach(c=>c.checked=q=="*"||(q!==""&&D[c.value].sec==q))};
+$("gbt").onclick=runG;$("gth").onchange=runG;
+$("nav").addEventListener("click",e=>{if(e.target.dataset.i=="5"&&!GR)runG()});
+const GL={"Risk score":"A number from 0 to 100. Higher means riskier.","Portfolio risk":"The risk score of all your stocks together.","Annual volatility":"How much the price jumps up and down in one year.","Past volatility":"How much the price jumped around before.","GNN predicted volatility":"How much the GNN expects the price to jump next month.","Volatility":"How much the price jumps up and down.","Monthly loss (VaR 95%)":"A bad-month loss. It should only be beaten 1 month in 20.","VaR 95%":"A bad-month loss. It should only be beaten 1 month in 20.","Max drawdown":"The biggest fall from a high point to a low point.","Last price":"The price at the end of last month.","Last close":"The price at the end of last month.","Predicted Dec price":"The model's guess for next month's price.","Dec forecast":"The model's guess for next month's price.","Predicted open":"Guess for the first price of next month.","Predicted high":"Guess for the highest price of next month.","Predicted low":"Guess for the lowest price of next month.","Predicted close":"Guess for the last price of next month.","Open":"The first price of the month.","High":"The highest price of the month.","Low":"The lowest price of the month.","Close":"The last price of the month.","Volume":"How many shares were traded.","Change":"Expected price move next month, in percent.","Diversification benefit":"Risk saved by holding different stocks, not just one.","Expected Dec return":"The average gain or loss expected next month.","Links between stocks":"Pairs of stocks that tend to move together.","Test error: simple average":"Mistake size if we just guess the average. Lower is better.","Test error: no links":"Mistake size of the model that ignores neighbour stocks.","Test error: GNN":"Mistake size of the model that uses neighbour stocks.","Direction":"Rising means the stock is expected to swing more than before.","Linked to":"How many other stocks it moves with.","Correlation":"How alike two stocks move. 0 is unrelated, 1 is identical.","GNN":"Graph Neural Network. A model that learns from stocks and the links between them.","Sector":"A group of similar companies, like banks or cement.","PSX":"Pakistan Stock Exchange."};
+const HW={"Risk score":"45% volatility + 30% drawdown + 25% bad-month loss, each scaled to 100 (volatility 60%, drawdown 50%, loss 20% = full marks). Under 35 is Low, 35 to 59 Moderate, 60+ High.","Portfolio risk":"Same formula, applied to the monthly returns of your holdings weighted by amount.","Annual volatility":"Standard deviation of monthly returns × √12.","Past volatility":"Standard deviation of monthly returns × √12, over all months of history.","GNN predicted volatility":"The GNN predicts next month's squared return × 12, then we take the square root.","Volatility":"Standard deviation of monthly returns × √12.","Monthly loss (VaR 95%)":"1.645 × monthly standard deviation − average monthly return (never below 0).","VaR 95%":"1.645 × monthly standard deviation − average monthly return (never below 0).","Max drawdown":"Biggest value of 1 − price ÷ highest price so far.","Last price":"The final price in the data.","Last close":"The final close price in your data.","Predicted Dec price":"Last price × e^(average return). Average return = half of the last 6 months' average + half of the full-history average.","Dec forecast":"Last price × e^(average return). Average return = half of the last 6 months' average + half of the full-history average.","Predicted open":"Last close × e^(half of the average gap between each open and the previous close, last 6 months).","Predicted high":"The higher of predicted open and close, raised by the average upper wick of the last 6 months.","Predicted low":"The lower of predicted open and close, lowered by the average lower wick of the last 6 months.","Predicted close":"Last close × e^(average return), same method as the forecast price.","Open":"Predicted open (see above).","High":"Predicted high (see above).","Low":"Predicted low (see above).","Close":"Predicted close (see above).","Volume":"Weighted average of past volumes. The newest month counts 30%.","Change":"(Predicted close ÷ last close) − 1.","Diversification benefit":"1 − portfolio volatility ÷ weighted average of each stock's own volatility.","Expected Dec return":"Sum of (share of portfolio × that stock's forecast change).","Links between stocks":"Counted when two stocks' monthly returns have correlation above your chosen level (first 30 months).","Test error: simple average":"Average of (guess − actual)² on the last 6 months, always guessing the training average.","Test error: no links":"Same error formula, for the model that uses each stock alone.","Test error: GNN":"Same error formula, for the model that also uses linked stocks.","Direction":"Rising if predicted volatility is above past volatility, otherwise Falling.","Linked to":"Count of other selected stocks with correlation above your chosen level.","Correlation":"Pearson correlation of monthly returns, from −1 to 1.","GNN":"Each stock averages its own numbers with its linked stocks, passes them through 2 layers of weights, and the weights are learned by gradient descent."};
+const GK=Object.keys(GL).sort((a,b)=>b.length-a.length);
+function gloss(){document.querySelectorAll(".kpi span,th").forEach(el=>{if(el.dataset.g)return;el.dataset.g=1;const t=el.textContent.trim(),k=GK.find(k=>t.startsWith(k));if(k){const s=document.createElement("small");s.innerHTML=GL[k]+(HW[k]?`<br><i>How: ${HW[k]}</i>`:"");s.style.cssText="display:block;font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut);line-height:1.3;margin-top:2px";el.appendChild(s)}})}
+$("gl").innerHTML=Object.entries(GL).filter(([k])=>!/^(Volatility|VaR 95%|Last close|Dec forecast|Open|High|Low|Close|Past volatility)$/.test(k)).map(([k,v])=>`<p style="margin:0 0 8px;break-inside:avoid"><b>${k}</b>: ${v}${HW[k]?`<br><i style="color:var(--mut)">How calculated: ${HW[k]}</i>`:""}</p>`).join("");
+const gob=new MutationObserver(()=>{gob.disconnect();gloss();gob.observe(document.body,{childList:true,subtree:true})});
+gloss();gob.observe(document.body,{childList:true,subtree:true});
+const T=["Stock risk","Compare","Portfolio","Monthly report","Upload & predict","GNN model"];
+$("nav").innerHTML=T.map((t,i)=>`<button data-i="${i}">${t}</button>`).join("");
+function tab(i){T.forEach((_,j)=>$("p"+j).classList.toggle("hide",i!=j));document.querySelectorAll("#nav button").forEach((b,j)=>b.classList.toggle("on",i==j))}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>tab(+b.dataset.i));
+fillStk();fillChips();tab(0);
+</script>
+</body>
+</html>
